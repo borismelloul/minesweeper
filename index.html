@@ -183,6 +183,37 @@ body.war .wbtn.sec{color:var(--txt)}
 .x{position:sticky;top:0;float:right;float:inline-end;font-size:22px;line-height:1;padding:2px 6px;color:var(--dim)}
 #cc{position:fixed;inset:0;pointer-events:none;z-index:55;display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* journey: villages, milk, lanterns, clouds, fireflies */
+#ctrl .pill{padding-inline:10px;font-size:14px}
+#trip-btn.on{background:var(--acc);border-color:var(--acc);color:var(--acc-t)}
+body.war #trip-btn{display:none}
+body.war #ctrl .pill{padding:10px 12px;font-size:15px}
+#milk-chip[hidden]{display:none}
+.c.x{visibility:hidden;pointer-events:none}
+.c.q{color:var(--dim)}
+.c.q span{font-size:calc(var(--cs)*.56);opacity:.85}
+.c.l{box-shadow:inset 0 0 0 2px #ffc24d;background:#fff3d2}
+body.dark .c.l{background:#4a3a16}
+.c.l::after{content:'🏮';position:absolute;inset-inline-end:0;bottom:0;font-size:calc(var(--cs)*.34);line-height:1}
+.c.s span{animation:fly 2s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translateY(1px) scale(.85);opacity:.75}50%{transform:translateY(-1px) scale(1.1);opacity:1}}
+#grid.night{--hid1:#55639e;--hid2:#3c477c;--hid-sh:rgba(20,26,60,.6)}
+.vil{display:block;width:100%;border-radius:16px}
+.wv{margin:-6px -4px 4px}
+.stars{font-size:22px;letter-spacing:3px;line-height:1.2}
+.stars i{font-style:normal;opacity:.22;filter:grayscale(1)}
+.tr6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px;direction:inherit}
+.tr6 button,.tr6 span{min-height:48px;border-radius:12px;background:var(--bg);border:1.5px solid transparent;font-weight:800;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tr6 small{font-size:9px;line-height:1}
+.tr6 .now{background:var(--acc);color:var(--acc-t)}
+.tr6 span{opacity:.4}
+.vc{display:block;width:100%;text-align:start;margin-top:10px;padding:8px;border-radius:16px;background:var(--bg)}
+.vc .cap{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 4px 0;font-weight:800;font-size:15px}
+.vc .cap small{color:var(--dim);font-size:13px;white-space:nowrap}
+.code{width:100%;height:64px;margin-top:8px;padding:8px;border-radius:10px;border:1.5px solid var(--btn-bd);background:var(--bg);color:var(--txt);font:16px/1.25 ui-monospace,Menlo,monospace;direction:ltr;resize:none;-webkit-user-select:text;user-select:text;word-break:break-all}
+.lnk{display:block;margin:14px auto 0;padding:10px 12px;font-size:14px;font-weight:700;color:var(--dim);text-decoration:underline}
+#panel .box{touch-action:pan-y}
 </style>
 </head>
 <body>
@@ -197,12 +228,14 @@ body.war .wbtn.sec{color:var(--txt)}
 </header>
 
 <div id="ctrl">
+  <button class="pill" id="trip-btn">🏡<span id="trip-label"></span></button>
   <button class="pill" id="diff-btn"><span id="diff-label"></span><span id="diff-arr">▸</span></button>
   <button class="pill" id="new-btn" data-t="new"></button>
 </div>
 
 <div id="info">
   <div class="chip"><span id="mine-ic">🐱</span><span id="left">0</span></div>
+  <div class="chip" id="milk-chip" hidden>🥛<span id="milk">0</span></div>
   <div class="chip" id="shield-chip" hidden>🛡<span id="shields">0</span></div>
   <div class="chip">⏱<span id="timer">0:00</span></div>
 </div>
@@ -308,6 +341,64 @@ en:{
   winT:['Well done, my love! 💖','You’re amazing! ✨','So clever! 💛','Bravo, sunshine! ☀️','How skilful you are! 🌸'],
   notes:['I love you 💖','You are my sunshine ☀️','Hugging you tight 🤗','You’re the best in the world 🌍','Every day with you is a holiday 🎈','You’re my little star ⭐','I’m so proud of you 💛','Kisses 😘','You make me happy 🌸','My heart is yours ❤️']
 }};
+// ── Journey: words ───────────────────────────────────────────────────────────
+const TSTR={
+uk:{trip:'Мандрівка',board:'Дошка {n}',next:'Далі',retry:'Ще раз, нова розкладка',more1:'🥛 Ще молочка · 5 💗',
+  vil:'Моє село',of:'Дошка {a} з 6',home:'{n} {m} вдома',go:'Грати дошку {n}',older:'Уже побудовані села',moreV:'Показати ще',gold:'Золоте село',
+  first:'Мандрівка без кінця',
+  firstB:'На кожній дошці сплять {m}. Виграєш, і вони їдуть додому в нове село. Шість дощок будують село, а попереду завжди є наступне.',
+  f1:'Дошку завжди можна розгадати без вгадування',f2:'Якщо хтось прокинеться, молочко знову приспить',f3:'Звичайні рівні, виклики й сердечка нікуди не зникли',
+  firstH:'За твої попередні перемоги вже вдома: {n} {m}',
+  tMilk:'🥛 {m} випив молочка й знову заснув',tFish:'🐟 Рибка! {a} з 4',tFish4:'🐟 Усі рибки знайдено! +1 🥛',tStay:'Дошка {n} чекає на тебе 💛',
+  w1:'{n} {m} їдуть додому',w6:'Село побудоване! {n} {m} вже вдома',rB:'Дошка {n}',rS:'Зірочки ⭐',rV:'Нове село 🏡',rG:'Золоте село 👑',
+  t_lamp:'Ліхтарики',d_lamp:'Вони світяться з першого дотику й показують усіх, хто спить поруч.',
+  t_fish:'Рибки',d_fish:'На дошці сховано 4 рибки. Знайди всі, і буде ще одне молочко.',
+  t_cloud:'Хмаринки',d_cloud:'Деякі числа сховалися за хмаринками. Сусідні числа підкажуть.',
+  t_night:'Ніч і світлячки',d_night:'Світлячок завжди сидить на безпечній клітинці. Торкайся його, коли захочеш.',
+  t_gift:'Подарунки',d_gift:'На цій дошці сховано аж 4 подарунки.',
+  q:'Виклики без кінця',qL:'рівень {n}',tQ:'🏅 {x}: рівень {n}! +{r} 💗',
+  carry:'Перенести прогрес',carryB:'Скопіюй код тут і встав його в грі на іншому екрані. Він тільки додає, нічого не зникне.',copy:'📋 Скопіювати код',copied:'Скопійовано ✓',copyNo:'Код виділено, натисни «Скопіювати»',
+  paste:'Або встав сюди код звідти:',add:'Додати прогрес',bad:'Код неповний. Скопіюй його ще раз повністю.',added:'Прогрес додано 💛'},
+he:{trip:'המסע',board:'לוח {n}',next:'ממשיכים',retry:'שוב, בסידור חדש',more1:'🥛 עוד חלב · 5 💗',
+  vil:'הכפר שלי',of:'לוח {a} מתוך 6',home:'{n} {m} בבית',go:'לשחק בלוח {n}',older:'כפרים שכבר נבנו',moreV:'להראות עוד',gold:'כפר זהב',
+  first:'מסע בלי סוף',
+  firstB:'בכל לוח ישנים {m}. כשאת מנצחת, הם נוסעים הביתה לכפר חדש. שישה לוחות בונים כפר, ותמיד מחכה הכפר הבא.',
+  f1:'אפשר לפתור כל לוח בלי לנחש',f2:'אם מישהו מתעורר, קצת חלב מרדים אותו שוב',f3:'הרמות הרגילות, האתגרים והלבבות נשארו במקום',
+  firstH:'על הניצחונות הקודמים שלך כבר בבית: {n} {m}',
+  tMilk:'🥛 {m} שתה חלב ונרדם שוב',tFish:'🐟 דג! {a} מתוך 4',tFish4:'🐟 כל הדגים נמצאו! ‎+1 🥛',tStay:'לוח {n} מחכה לך 💛',
+  w1:'{n} {m} נוסעים הביתה',w6:'הכפר נבנה! {n} {m} כבר בבית',rB:'לוח {n}',rS:'כוכבים ⭐',rV:'כפר חדש 🏡',rG:'כפר זהב 👑',
+  t_lamp:'עששיות',d_lamp:'הן דולקות מהנגיעה הראשונה ומראות את כל מי שישן לידן.',
+  t_fish:'דגים',d_fish:'בלוח מוסתרים 4 דגים. מצאי את כולם ותקבלי עוד חלב.',
+  t_cloud:'עננים',d_cloud:'כמה מספרים התחבאו מאחורי עננים. המספרים השכנים יעזרו.',
+  t_night:'לילה וגחליליות',d_night:'גחלילית תמיד יושבת על משבצת בטוחה. געי בה מתי שתרצי.',
+  t_gift:'מתנות',d_gift:'בלוח הזה מוסתרות 4 מתנות.',
+  q:'אתגרים בלי סוף',qL:'רמה {n}',tQ:'🏅 {x}: רמה {n}! ‎+{r} 💗',
+  carry:'להעביר את ההתקדמות',carryB:'העתיקי את הקוד כאן והדביקי אותו במשחק במסך השני. הוא רק מוסיף, שום דבר לא נמחק.',copy:'📋 להעתיק את הקוד',copied:'הועתק ✓',copyNo:'הקוד מסומן, לחצי «העתק»',
+  paste:'או הדביקי כאן קוד משם:',add:'להוסיף את ההתקדמות',bad:'הקוד לא שלם. העתיקי אותו שוב במלואו.',added:'ההתקדמות נוספה 💛'},
+en:{trip:'Journey',board:'Board {n}',next:'Next',retry:'Try again, new layout',more1:'🥛 More milk · 5 💗',
+  vil:'My village',of:'Board {a} of 6',home:'{n} {m} at home',go:'Play board {n}',older:'Villages already built',moreV:'Show more',gold:'Golden village',
+  first:'An endless journey',
+  firstB:'{m} sleep on every board. Win, and they ride home to a new village. Six boards build a village, and there is always a next one.',
+  f1:'Every board can be solved without guessing',f2:'If someone wakes up, a little milk sends them back to sleep',f3:'The usual levels, challenges and hearts are still here',
+  firstH:'At home already, for your earlier wins: {n} {m}',
+  tMilk:'🥛 {m} had some milk and fell asleep again',tFish:'🐟 A fish! {a} of 4',tFish4:'🐟 All the fish found! +1 🥛',tStay:'Board {n} is waiting for you 💛',
+  w1:'{n} {m} are going home',w6:'The village is built! {n} {m} are home',rB:'Board {n}',rS:'Stars ⭐',rV:'New village 🏡',rG:'Golden village 👑',
+  t_lamp:'Lanterns',d_lamp:'They light up from the first tap and show everyone asleep next to them.',
+  t_fish:'Fish',d_fish:'4 fish are hidden on the board. Find them all for one more milk.',
+  t_cloud:'Clouds',d_cloud:'Some numbers are hiding behind clouds. The numbers beside them will help.',
+  t_night:'Night and fireflies',d_night:'A firefly always sits on a safe cell. Tap it whenever you like.',
+  t_gift:'Gifts',d_gift:'This board hides 4 gifts.',
+  q:'Endless challenges',qL:'level {n}',tQ:'🏅 {x}: level {n}! +{r} 💗',
+  carry:'Move my progress',carryB:'Copy the code here and paste it into the game on the other screen. It only adds, nothing is lost.',copy:'📋 Copy the code',copied:'Copied ✓',copyNo:'The code is selected, press Copy',
+  paste:'Or paste a code from there:',add:'Add the progress',bad:'The code is incomplete. Copy all of it again.',added:'Progress added 💛'}
+};
+for(const l in TSTR)for(const k in TSTR[l])STR[l]['j_'+k]=TSTR[l][k];
+const TIC={lamp:'🏮',fish:'🐟',cloud:'☁️',night:'✨',gift:'🎁'};
+// village names: 20 × 15 pairs, each used once before a number is added
+const VA=[['Медова','הדבש','Honey'],['Зоряна','הכוכבים','Star'],['Яблунева','התפוחים','Apple'],['Лавандова','הלבנדר','Lavender'],['Пухнаста','הפרווה','Fluffy'],['Місячна','הירח','Moon'],['Ромашкова','המרגניות','Daisy'],['Вишнева','הדובדבנים','Cherry'],['Молочна','החלב','Milky'],['М’ятна','הנענע','Mint'],['Трояндова','הוורדים','Rose'],['Золота','הזהב','Golden'],['Кленова','האדר','Maple'],['Казкова','האגדות','Fairytale'],['Ранкова','הבוקר','Morning'],['Тиха','השקט','Quiet'],['Сонна','החלומות','Dreamy'],['Дзвінкова','הפעמונים','Bell'],['Морська','הים','Sea'],['Веселкова','הקשת','Rainbow']];
+const VB=[['долина','עמק','Valley'],['галявина','אחו','Meadow'],['пристань','נמל','Harbour'],['гірка','גבעת','Hill'],['вуличка','סמטת','Lane'],['бухта','מפרץ','Bay'],['криниця','באר','Well'],['діброва','חורשת','Grove'],['стежка','שביל','Path'],['лагуна','לגונת','Lagoon'],['слобідка','כפר','Village'],['левада','גן','Garden'],['хатинка','בית','Cottage'],['площа','כיכר','Square'],['брама','שער','Gate']];
+function vName(ch){const k=((ch*71+16)%300+300)%300,a=VA[k%20],b=VB[k/20|0],c=ch/300|0,l=LANG();
+  return(l==='he'?b[1]+' '+a[1]:l==='en'?a[2]+' '+b[2]:a[0]+' '+b[0])+(c?' '+(c+1):'')}
 const LANG=()=>STR[P&&P.lang]?P.lang:'uk';
 const L10=o=>typeof o==='string'?o:(o[LANG()]||o.uk);
 function tr(k,v){let x=isWar()&&k in WAR_STR?WAR_STR[k]:STR[LANG()][k];if(x==null)x=STR.uk[k];if(typeof x!=='string')return x;
@@ -383,7 +474,8 @@ let G=null;
 const th=()=>isWar()?WAR:THEMES.find(t=>t.id===P.theme)||THEMES[0];
 
 function save(){
-  try{localStorage.setItem(KEY,JSON.stringify(P));localStorage.setItem(GKEY,JSON.stringify(G))}catch(e){}
+  try{localStorage.setItem(KEY,JSON.stringify(P));if(G&&!G.trip)localStorage.setItem(GKEY,JSON.stringify(G))}catch(e){}
+  saveZ()
 }
 function loadLocal(){
   try{const p=JSON.parse(localStorage.getItem(KEY)||'null');if(p)merge(p);
@@ -391,6 +483,339 @@ function loadLocal(){
   return null
 }
 function merge(p){const s=Object.assign({},P.s,p.s||{});Object.assign(P,p);P.s=s;if(!P.themes.includes('cat'))P.themes.unshift('cat')}
+
+/* ═══════════ THE JOURNEY: an endless road of villages ═══════════
+   Every 6 boards won bring the kittens home to one village. Each village is worked out from its number.
+   Its progress has its own save (ktsp-trip), so the other boards, and older versions of the game, never see it. */
+const TP=(()=>{
+const PER=6,chOf=l=>(l-1)/PER|0;
+const TW=['lamp','fish','cloud','night','gift']; // what a village can bring, besides the shapes
+// shapes: u,v run from -1 to 1 across the board; true keeps the cell
+const SH={
+  heart:(u,v)=>{const y=-v*1.15+.12,x=u*1.16;return Math.pow(x*x+y*y-.82,3)-x*x*y*y*y*1.1<=.03},
+  diamond:(u,v)=>Math.abs(u)+Math.abs(v)<=1.22,
+  circle:(u,v)=>u*u+v*v<=1.13,
+  ring:(u,v)=>Math.max(Math.abs(u),Math.abs(v))>.27,
+  cat:(u,v)=>!(v<-.62&&Math.abs(u)<.42)&&!(v>.7&&Math.abs(u)>.72),
+  butterfly:(u,v)=>Math.abs(v)<=.5+Math.abs(u)*.62,
+  glass:(u,v)=>Math.abs(u)<=.5+Math.abs(v)*.62,
+  cross:(u,v)=>Math.abs(u)<=.58||Math.abs(v)<=.58,
+  window:(u,v)=>!(Math.abs(Math.abs(u)-.5)<.15&&Math.abs(Math.abs(v)-.5)<.15),
+  wave:(u,v)=>{const s=Math.sin(v*4.2)*.24;return u-s>=-.84&&u-s<=.84},
+  stairs:(u,v)=>Math.abs(u-v)<=1.25,
+  flower:(u,v)=>{const r=Math.hypot(u,v);return r<=.93+.2*Math.cos(6*Math.atan2(v,u))&&r>.12}
+};
+const SHK=Object.keys(SH);
+const shuf=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function twists(ch){ // [main, second]
+  const n=TW.length;if(ch===0)return['',''];
+  const k=(ch-1)/n|0,i=(ch-1)%n;
+  const raw=q=>q?shuf(TW,rng(hash('tw'+q))):TW,cyc=q=>{const c=raw(q).slice();if(q&&c[0]===raw(q-1)[n-1])[c[0],c[1]]=[c[1],c[0]];return c};
+  const a=cyc(k)[i],r=rng(hash('t2'+ch));
+  let b=TW[r()*n|0];if(b===a)b=TW[(TW.indexOf(a)+1)%n];
+  return[a,k?b:'']
+}
+function spec(l){
+  l=Math.max(1,l|0);const ch=chOf(l),p=(l-1)%PER,r=rng(hash('trip'+l)),D=ch/(ch+3),[a,b]=twists(ch);
+  const n=(ch?[9,10,11,9,11,12]:[8,8,9,9,10,10])[p];
+  const d=Math.min(.2,.138+.055*D+[-.01,0,.01,-.022,.012,.006][p]+(r()-.5)*.008);
+  const t=new Set();if(a&&p!==3)t.add(a);if(b&&(p===2||p===4||p===5))t.add(b);if(p===5)t.add('gift');
+  // a different shape each time; a plain board opens the village
+  const sh=p===0||(ch===0&&p===1)?'':p===3&&r()<.5?'':shuf(SHK,rng(hash('sh'+(ch/2|0))))[(ch%2)*6+p];
+  return{l,ch,p,n,d,t,sh,fin:p===5,milk:p===5?4:3}
+}
+function mask(sh,cols,rows){
+  const f=SH[sh],m=new Uint8Array(cols*rows).fill(1);if(!f)return m;
+  for(let i=0;i<m.length;i++)m[i]=f(((i%cols)+.5)/cols*2-1,((i/cols|0)+.5)/rows*2-1)?1:0;
+  // one connected piece that is big enough, or the whole board
+  const s=m.indexOf(1);if(s<0)return m.fill(1);
+  const seen=new Set([s]),q=[s];while(q.length){const i=q.pop(),c=i%cols,w=i/cols|0;for(let y=-1;y<2;y++)for(let x=-1;x<2;x++){const X=c+x,Y=w+y,j=Y*cols+X;if(X>=0&&X<cols&&Y>=0&&Y<rows&&m[j]&&!seen.has(j)){seen.add(j);q.push(j)}}}
+  const live=m.reduce((a,x)=>a+x,0);return seen.size===live&&live>=m.length*.5?m:m.fill(1)
+}
+// can the board be finished from the first tap by thinking alone, with no guess?
+function solve(C,N,first){
+  const L=C.length,o=new Uint8Array(L),k=new Uint8Array(L);let left=0;for(let i=0;i<L;i++)if(!C[i].x&&!C[i].m)left++;
+  const open=i=>{const s=[i];while(s.length){const a=s.pop();if(o[a]||k[a]||C[a].m||C[a].x)continue;o[a]=1;left--;if(C[a].l)for(const j of N[a]){if(C[j].m)k[j]=1;else s.push(j)}else if(!C[a].n)for(const j of N[a])s.push(j)}};
+  open(first);for(let i=0;i<L;i++)if(C[i].l||C[i].s)open(i);
+  for(let go=true;go&&left;){go=false;const F=[];
+    for(let i=0;i<L;i++){if(!o[i]||!C[i].n||C[i].q)continue;let r=C[i].n;const u=[];for(const j of N[i]){if(k[j])r--;else if(!o[j])u.push(j)}
+      if(!u.length)continue;
+      if(r===0){u.forEach(open);go=true}else if(r===u.length){u.forEach(j=>k[j]=1);go=true}else F.push([u,r])}
+    if(go)continue;
+    out:for(let a=0;a<F.length;a++)for(let b=0;b<F.length;b++){if(a===b)continue;const[A,x]=F[a],[B,y]=F[b];
+      if(!A.some(i=>B.includes(i)))continue;
+      const only=B.filter(i=>!A.includes(i)),h=y-x;
+      if(!only.length)continue;
+      if(h===only.length){only.forEach(i=>k[i]=1);A.filter(i=>!B.includes(i)).forEach(open);go=true;break out} // the extra kittens fill B's own cells
+      if(h===0&&A.every(i=>B.includes(i))){only.forEach(open);go=true;break out}}
+  }
+  return left===0
+}
+// lays the kittens out after the first tap. C: cells (x marks a hole), N: neighbours of each cell
+function lay(C,N,first,sp,R){
+  const safe=new Set([first,...N[first]]),live=[],pool=[];C.forEach((c,i)=>{if(!c.x){live.push(i);if(!safe.has(i))pool.push(i)}});
+  let m=Math.max(3,Math.min(Math.round(live.length*sp.d),pool.length-4)),t=0;
+  for(;;){
+    for(const i of live){const c=C[i];c.m=c.n=c.g=c.l=c.q=c.h=c.s=0}
+    for(let k=0;k<m;k++){const j=k+(R()*(pool.length-k)|0);[pool[k],pool[j]]=[pool[j],pool[k]];C[pool[k]].m=1}
+    for(const i of live){let s=0;for(const j of N[i])s+=C[j].m;C[i].n=s}
+    const cand=pool.slice(m),take=()=>cand.splice(R()*cand.length|0,1)[0];
+    if(sp.t.has('lamp'))for(let k=0;k<2&&cand.length;k++)C[take()].l=1;
+    if(sp.t.has('night'))for(let k=0;k<3&&cand.length;k++)C[take()].s=1;
+    if(sp.t.has('cloud')){const q=live.filter(i=>C[i].n&&!C[i].m&&!C[i].l&&!safe.has(i));for(let k=Math.round(live.length*.07);k>0&&q.length;k--)C[q.splice(R()*q.length|0,1)[0]].q=1}
+    if(solve(C,N,first)){
+      const g=cand.filter(i=>!C[i].l);const tk=()=>g.splice(R()*g.length|0,1)[0];
+      if(sp.t.has('fish'))for(let k=0;k<4&&g.length;k++)C[tk()].h=1;
+      for(let k=sp.t.has('gift')?4:1;k>0&&g.length;k--)C[tk()].g=1;
+      return{m,t}
+    }
+    if(++t%70===0&&m>1)m--;
+    if(t>6000)return{m,t}
+  }
+}
+return{PER,chOf,TW,SHK,twists,spec,mask,solve,lay,shuf}
+})();
+// ── Journey: a drawn village, worked out from its number ─────────────────────
+const LOOK=[ // sky, far hill, near hill, ground, flowers, tree
+  ['#cdeaff','#c3e6ad','#a5d58f','#8ecb78',['#ff8fb1','#ffd34d','#fff'],'#5fae62'],
+  ['#d5f1ff','#8fcfea','#74bfe0','#f6e2b3',['#ff9d7a','#fff','#ffcf5c'],'#57b38a'],
+  ['#ffe7cf','#f2b978','#e59c58','#dba968',['#e0564f','#ffd34d','#fff3d6'],'#e07a3a'],
+  ['#ece1ff','#cdb7ee','#b59ae0','#add39a',['#8a63d2','#fff','#ffb3d1'],'#7fb77a'],
+  ['#2b3566','#46548c','#3a4678','#55775f',['#ffe08a','#c9d6ff','#ffb3d1'],'#3f6b55'],
+  ['#ffe3ee','#cdebb8','#b2dc9c','#a2d38c',['#ff8fb1','#fff','#ffb3d1'],'#f59bbd'],
+  ['#dfe9f7','#eef5fb','#d6e4f1','#f8fbff',['#9cc4f0','#ffb3c6','#d9c6ff'],'#6fa695'],
+  ['#ffd3b8','#d295ad','#b17a97','#c59a86',['#ffe08a','#fff','#ff8f8f'],'#8a6a9a']
+];
+const WALL=['#fff6e6','#ffe3e3','#e6f4ff','#eafbe6','#fff0c9','#f1e6ff','#ffe9d6','#e3fbf6'],ROOF=['#e2675f','#f0913f','#5b8fd6','#4fa67a','#a06cc9','#d85f8f','#3fa3a8','#b8773f'];
+function vil(ch,built,st,fresh){ // built 0..6 houses, st 0..18 stars, fresh: the house to point out
+  const r=rng(hash('vil'+ch)),L=LOOK[TP.shuf(LOOK.map((_,i)=>i),rng(hash('lk'+(ch/8|0))))[ch%8]],night=L[0]==='#2b3566',gold=st>=18;
+  const R=(a,b)=>a+r()*(b-a),n=x=>+x.toFixed(1),m=th().mine||'🐱';
+  let o='<svg class="vil" viewBox="0 0 320 180" role="img" aria-label="'+vName(ch)+'"><rect width="320" height="180" fill="'+L[0]+'"/>';
+  const sx=R(40,280);
+  if(night){for(let i=0;i<26;i++)o+='<circle cx="'+n(R(4,316))+'" cy="'+n(R(4,70))+'" r="'+n(R(.6,1.6))+'" fill="#fff6cf"/>';o+='<circle cx="'+n(sx)+'" cy="30" r="14" fill="#fff1b8"/><circle cx="'+n(sx+6)+'" cy="26" r="12" fill="'+L[0]+'"/>'}
+  else{o+='<circle cx="'+n(sx)+'" cy="30" r="15" fill="#ffd75e"/>';for(let i=0;i<3;i++){const x=R(20,300),y=R(16,46),s=R(.7,1.2);o+='<g fill="#fff" opacity=".9"><ellipse cx="'+n(x)+'" cy="'+n(y)+'" rx="'+n(20*s)+'" ry="'+n(7*s)+'"/><circle cx="'+n(x-6*s)+'" cy="'+n(y-5*s)+'" r="'+n(8*s)+'"/><circle cx="'+n(x+6*s)+'" cy="'+n(y-3*s)+'" r="'+n(6*s)+'"/></g>'}}
+  const hl=(y,a,c)=>{const p=R(0,6);let d='M0 180V'+n(y+Math.sin(p)*a);for(let x=20;x<=320;x+=20)d+='L'+x+' '+n(y+Math.sin(p+x/48)*a);return'<path d="'+d+'V180z" fill="'+c+'" stroke="'+c+'" stroke-linejoin="round" stroke-width="3"/>'};
+  o+=hl(86,12,L[1])+hl(102,9,L[2])+hl(122,4,L[3]);
+  const tree=(x,y,s)=>{const k=r();return'<rect x="'+n(x-1.8*s)+'" y="'+n(y-8*s)+'" width="'+n(3.6*s)+'" height="'+n(10*s)+'" fill="#9a6b43"/>'+(k<.5?'<circle cx="'+n(x)+'" cy="'+n(y-16*s)+'" r="'+n(10*s)+'" fill="'+L[5]+'"/><circle cx="'+n(x-3*s)+'" cy="'+n(y-19*s)+'" r="'+n(3.4*s)+'" fill="#fff" opacity=".25"/>':'<path d="M'+n(x-10*s)+' '+n(y-6*s)+'L'+n(x)+' '+n(y-32*s)+'L'+n(x+10*s)+' '+n(y-6*s)+'z" fill="'+L[5]+'"/>')};
+  for(let i=0;i<4;i++)o+=tree(R(8,312),R(100,116),R(.7,1));
+  // the landmark stands at the back; the sixth board builds it
+  const ghost=(x,y,w,h)=>'<rect x="'+n(x-w/2)+'" y="'+n(y-h)+'" width="'+w+'" height="'+h+'" rx="6" fill="#fff" fill-opacity=".3" stroke="'+(L[0]==='#dfe9f7'||L[0]==='#d5f1ff'?'#8fa6bd':'#fff')+'" stroke-width="1.6" stroke-dasharray="5 4"/>';
+  const cA=ROOF[r()*8|0],cB=WALL[r()*8|0],roofC=gold?'#f2b92e':null,lm=TP.shuf([0,1,2,3,4,5,6],rng(hash('lm'+(ch/7|0))))[ch%7];
+  if(built<6)o+=ghost(160,112,34,58);else o+=[
+    ()=>'<path d="M146 112l5-46h18l5 46z" fill="'+cB+'"/><path d="M148 68a12 12 0 0 1 24 0z" fill="'+(roofC||cA)+'"/><g stroke="#8a6244" stroke-width="2.4" stroke-linecap="round"><path d="M160 64L138 42M160 64L182 86M160 64L182 42M160 64L138 86"/></g><g fill="#fff" opacity=".85"><path d="M158 60l-22-20 8-4 16 20zM162 68l22 20-8 4-16-20zM164 62l20-22 4 8-20 16zM156 66l-20 22-4-8 20-16z"/></g><circle cx="160" cy="64" r="3.4" fill="#8a6244"/>',
+    ()=>'<path d="M150 112l3-54h14l3 54z" fill="#fff"/><path d="M151.700 82l-1 16h18.600l-1-16zM152.800 62l-.5 9h15.400l-.5-9z" fill="'+cA+'"/><rect x="152" y="47" width="16" height="12" rx="2" fill="#ffe08a"/><path d="M149 48l11-12 11 12z" fill="'+(roofC||cA)+'"/><path d="M168 50l34-9v20zM152 50l-34-9v20z" fill="#ffe08a" opacity=".45"/>',
+    ()=>'<rect x="147" y="58" width="26" height="54" rx="2" fill="'+cB+'"/><path d="M143 60l17-24 17 24z" fill="'+(roofC||cA)+'"/><circle cx="160" cy="73" r="9" fill="#fff" stroke="'+cA+'" stroke-width="2"/><path d="M160 67v6l4 3" stroke="#555" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M154 112V98a6 6 0 0 1 12 0v14z" fill="#9a6b43"/>',
+    ()=>'<rect x="134" y="76" width="52" height="36" fill="'+cB+'"/><rect x="130" y="62" width="14" height="50" fill="'+cB+'" stroke="#0001"/><rect x="176" y="62" width="14" height="50" fill="'+cB+'" stroke="#0001"/><path d="M127 64l10-18 10 18zM173 64l10-18 10 18z" fill="'+(roofC||cA)+'"/><path d="M134 76v-6h7v6h6v-6h7v6h12v-6h7v6h6v-6h7v6z" fill="'+cB+'"/><path d="M152 112V98a8 8 0 0 1 16 0v14z" fill="#9a6b43"/><path d="M160 70V48l14 5-14 6" fill="'+cA+'" stroke="#777" stroke-width="1.4"/>',
+    ()=>'<ellipse cx="160" cy="106" rx="30" ry="7" fill="#c9d3dc"/><ellipse cx="160" cy="103" rx="26" ry="5" fill="#8fd3f0"/><rect x="156" y="76" width="8" height="28" fill="#c9d3dc"/><ellipse cx="160" cy="78" rx="15" ry="4" fill="'+(roofC||'#c9d3dc')+'"/><path d="M160 76C160 54 142 58 142 78M160 76c0-22 18-18 18 2M160 76V54" stroke="#8fd3f0" stroke-width="3" fill="none" stroke-linecap="round"/>',
+    ()=>'<rect x="153" y="82" width="14" height="30" fill="#9a6b43"/><circle cx="160" cy="62" r="24" fill="'+L[5]+'"/><circle cx="143" cy="72" r="14" fill="'+L[5]+'"/><circle cx="177" cy="72" r="14" fill="'+L[5]+'"/><rect x="149" y="62" width="22" height="17" rx="2" fill="'+cB+'"/><path d="M145 64l15-13 15 13z" fill="'+(roofC||cA)+'"/><circle cx="160" cy="71" r="4.500" fill="#7a5233"/><path d="M168 79v33M173 79v33M168 86h5M168 94h5M168 102h5" stroke="#7a5233" stroke-width="1.500"/>',
+    ()=>{let s='<path d="M148 112l12-44 12 44" stroke="#8a8fa8" stroke-width="4" fill="none" stroke-linejoin="round"/><circle cx="160" cy="68" r="27" fill="none" stroke="'+(roofC||cA)+'" stroke-width="3.600"/>';for(let i=0;i<8;i++){const a=i*Math.PI/4,x=160+27*Math.cos(a),y=68+27*Math.sin(a);s+='<path d="M160 68L'+n(x)+' '+n(y)+'" stroke="#8a8fa8" stroke-width="1.400"/><circle cx="'+n(x)+'" cy="'+n(y+3)+'" r="5" fill="'+ROOF[i]+'"/>'}return s+'<circle cx="160" cy="68" r="4" fill="#8a8fa8"/>'}
+  ][lm]();
+  o+='<path d="M150 180C148 150 172 140 160 112h4c14 26-4 40 14 68z" fill="#fff" opacity=".45"/>';
+  const slots=[[44,134],[106,126],[214,126],[276,134],[88,164]];
+  for(let i=0;i<5;i++){
+    const[x,y]=slots[i],w=n(R(36,44)),h=n(R(24,30)),c=WALL[r()*8|0],f0=ROOF[r()*8|0],f=gold?'#f2b92e':f0,k=r(),win=r()<.5?1:-1,who=r();
+    if(built<=i){o+=ghost(x,y,w,h+10);continue}
+    const t=y-h;
+    o+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+n(w*.62)+'" ry="4" fill="#000" opacity=".1"/>'+(k>.35?'<rect x="'+n(x+w*.22)+'" y="'+n(t-16)+'" width="6" height="14" fill="'+f+'"/><circle cx="'+n(x+w*.22+4)+'" cy="'+n(t-21)+'" r="3.200" fill="#fff" opacity=".7"/><circle cx="'+n(x+w*.22+8)+'" cy="'+n(t-27)+'" r="2.300" fill="#fff" opacity=".5"/>':'')+
+      '<rect x="'+n(x-w/2)+'" y="'+n(t)+'" width="'+w+'" height="'+h+'" rx="2" fill="'+c+'"/>'+
+      (k<.33?'<path d="M'+n(x-w/2-4)+' '+n(t+2)+'Q'+x+' '+n(t-30)+' '+n(x+w/2+4)+' '+n(t+2)+'z" fill="'+f+'"/>':k<.7?'<path d="M'+n(x-w/2-5)+' '+n(t+2)+'L'+x+' '+n(t-17)+'L'+n(x+w/2+5)+' '+n(t+2)+'z" fill="'+f+'"/>':'<path d="M'+n(x-w/2-4)+' '+n(t+2)+'l8-15h'+n(w-8)+'l8 15z" fill="'+f+'"/>')+
+      '<rect x="'+n(x+win*w*.25-4.500)+'" y="'+n(y-14)+'" width="9" height="14" rx="4" fill="#9a6b43"/><rect x="'+n(x-win*w*.2-8)+'" y="'+n(t+4)+'" width="16" height="15" rx="3" fill="'+(night?'#ffe08a':'#bfe4f7')+'" stroke="#fff" stroke-width="1.600"/><text x="'+n(x-win*w*.2)+'" y="'+n(t+16)+'" font-size="12" text-anchor="middle">'+m+'</text>'+
+      (who<.6?'<text x="'+n(x+(x<160?w*.62+4:-w*.62-4))+'" y="'+n(y+3)+'" font-size="14" text-anchor="middle">'+m+'</text>':'');
+    if(fresh===i+1)o+='<text x="'+x+'" y="'+n(t-20)+'" font-size="15" text-anchor="middle">✨</text>'
+  }
+  if(fresh===6)o+='<text x="160" y="34" font-size="17" text-anchor="middle">✨</text>';
+  for(let i=0;i<st;i++){const x=R(6,314),y=R(144,175),c=L[4][i%3];if(x>140&&x<182)continue;o+='<path d="M'+n(x)+' '+n(y)+'v6" stroke="#5c9a55" stroke-width="1.400"/><g fill="'+c+'"><circle cx="'+n(x-2.200)+'" cy="'+n(y)+'" r="2.100"/><circle cx="'+n(x+2.200)+'" cy="'+n(y)+'" r="2.100"/><circle cx="'+n(x)+'" cy="'+n(y-2.200)+'" r="2.100"/><circle cx="'+n(x)+'" cy="'+n(y+2)+'" r="2.100"/></g><circle cx="'+n(x)+'" cy="'+n(y)+'" r="1.400" fill="#f2b92e"/>'}
+  return o+'</svg>'
+}
+// ── Journey: progress ────────────────────────────────────────────────────────
+// Its own save. l: the board she is on, st: stars per board, g: that board in progress, r: a replayed board in progress.
+const ZKEY='ktsp-trip';
+let Z=null,zMore=0;
+const num=(x,d)=>Number.isFinite(+x)&&+x>=0?Math.floor(+x):d||0;
+const goodBoard=g=>!!(g&&g.trip>0&&Array.isArray(g.cells)&&g.cells.length===g.cols*g.rows&&g.cells.every(c=>c&&typeof c==='object')&&!g.over);
+function cleanZ(z){
+  z=z&&typeof z==='object'&&!Array.isArray(z)?z:{};const o={v:1};
+  o.st=typeof z.st==='string'?z.st.replace(/[^0-3]/g,'0'):'';
+  o.l=Math.max(1,num(z.l,1));o.st=o.st.slice(0,o.l-1).padEnd(o.l-1,'1');
+  for(const k of['cats','w','gifts','cells','fish','intro'])o[k]=num(z[k]);
+  o.on=z.on?1:0;o.seen=z.seen&&typeof z.seen==='object'?z.seen:{};o.q=z.q&&typeof z.q==='object'?z.q:{};
+  o.g=goodBoard(z.g)&&z.g.trip===o.l?z.g:null;o.r=goodBoard(z.r)&&z.r.trip<o.l?z.r:null;
+  return o
+}
+function loadZ(z){
+  let fresh=false;
+  if(!z)try{z=JSON.parse(localStorage.getItem(ZKEY)||'null')}catch(e){}
+  if(!z){fresh=true;z={cats:num(P.s.wins)}} // earlier wins already count
+  Z=cleanZ(z);
+  for(const q of QS)if(fresh||Z.q[q.id]==null)Z.q[q.id]=qTier(q,q.v());
+}
+function saveZ(){
+  if(!Z)return;
+  if(G&&G.trip){const g=G.over?null:G;if(G.trip===Z.l)Z.g=g;else if(G.trip<Z.l)Z.r=g}
+  try{localStorage.setItem(ZKEY,JSON.stringify(Z))}catch(e){}
+}
+const starSum=s=>{let n=0;for(let i=0;i<s.length;i++)n+=+s[i];return n};
+const vStars=ch=>starSum(Z.st.slice(ch*6,ch*6+6));
+
+// endless challenges: each one goes up a level for ever
+const QS=[
+  {id:'wins',ic:'🏅',b:5,v:()=>P.s.wins+Z.w,n:['Перемоги','ניצחונות','Wins']},
+  {id:'home',ic:'🏡',b:40,v:()=>Z.cats,n:['Усі вдома','כולם בבית','Everyone home']},
+  {id:'stars',ic:'⭐',b:10,v:()=>starSum(Z.st),n:['Зірочки мандрівки','כוכבי המסע','Journey stars']},
+  {id:'gifts',ic:'🎁',b:5,v:()=>P.s.gifts+Z.gifts,n:['Подарунки','מתנות','Gifts']},
+  {id:'cells',ic:'🧩',b:500,v:()=>P.s.cells+Z.cells,n:['Відкриті клітинки','משבצות פתוחות','Opened cells']},
+  {id:'fish',ic:'🐟',b:8,v:()=>Z.fish,n:['Рибки','דגים','Fish']},
+  {id:'days',ic:'📅',b:3,v:()=>Object.keys(P.s.daily).length,n:['Виклики дня','אתגרי היום','Daily challenges']},
+  {id:'row',ic:'🔥',b:2,v:()=>P.s.best,n:['Найдовша серія','הרצף הכי ארוך','Longest streak']}
+];
+const qNeed=(q,k)=>q.b*(k+1)*(k+2)/2; // level k+1 is reached here
+const qTier=(q,v)=>{let k=0;while(k<1e5&&qNeed(q,k)<=v)k++;return k};
+const qPay=k=>Math.min(50,8+2*k);
+const qName=q=>q.n[['uk','he','en'].indexOf(LANG())];
+function checkQ(){
+  if(!Z||isWar())return;
+  for(const q of QS){const v=q.v();while(qNeed(q,Z.q[q.id])<=v){const r=qPay(Z.q[q.id]);Z.q[q.id]++;P.hearts+=r;toast(tr('j_tQ',{x:qName(q),n:Z.q[q.id],r}))}}
+}
+function qHtml(){
+  return '<div class="sect">∞ '+tr('j_q')+'</div><div class="list">'+QS.map(q=>{const k=Z.q[q.id],v=q.v(),n=qNeed(q,k),a=k?qNeed(q,k-1):0;
+    return '<div class="it"><div class="ic">'+q.ic+'</div><div class="tx"><b>'+qName(q)+' · '+tr('j_qL',{n:k+1})+'</b><small><bdi dir="ltr">'+Math.min(v,n)+' / '+n+'</bdi></small><div class="bar"><i style="width:'+Math.max(0,Math.min(100,(v-a)/(n-a)*100))+'%"></i></div></div><span class="act">+'+qPay(k)+' 💗</span></div>'}).join('')+'</div>'
+}
+
+// ── Journey: boards ──────────────────────────────────────────────────────────
+function newTrip(l){
+  stopTimer();mode=false;marked.clear();
+  const sp=TP.spec(l),{cols,rows}=dims(sp.n),R=Math.min(rows,Math.round(cols*1.7)),C=Math.min(cols,Math.round(R*1.7)),m=TP.mask(sp.sh,C,R);
+  const cells=Array.from(m,x=>{const c={m:0,n:0,o:0,f:0,g:0};if(!x)c.x=1;return c}),live=m.reduce((a,x)=>a+x,0);
+  G={trip:l,d:1,cols:C,rows:R,live,mines:Math.max(3,Math.round(live*sp.d)),daily:false,day:'',started:false,over:false,won:false,
+    sec:0,flags:0,opened:0,usedHint:false,usedShield:false,flagsPlaced:0,milk:sp.milk,slip:0,help:0,fish:0,cells};
+  hideOv();build();refresh();tripSt();save()
+}
+function tripSt(){
+  const sp=TP.spec(G.trip),t=[...sp.t].map(x=>TIC[x]).join('');
+  setSt(vName(sp.ch)+' · '+tr('j_of',{a:sp.p+1})+(t?' · '+t:''))
+}
+function tripPlant(first){
+  const sp=TP.spec(G.trip),N=G.cells.map((c,i)=>c.x?[]:nb(i));
+  G.mines=TP.lay(G.cells,N,first,sp,Math.random).m;
+  G.started=true;startTimer()
+}
+function enterTrip(l){ // l: a board to replay
+  if(isWar()||!Z)return;
+  if(G&&!G.trip)save();else saveZ();
+  if(l&&l<Z.l)Z.r=Z.r&&Z.r.trip===l?Z.r:null;else if(l)Z.r=null;
+  const g=l&&l<Z.l?Z.r:Z.r||Z.g;Z.on=1;
+  if(goodBoard(g)){stopTimer();mode=false;marked.clear();G=g;hideOv();build();refresh();if(G.started)startTimer();tripSt();saveZ()}
+  else newTrip(l||Z.l);
+  tripIntro()
+}
+function leaveTrip(){ // back to the board she left, exactly as it was
+  if(!G||!G.trip)return;
+  stopTimer();saveZ();Z.on=0;const g=loadGame();mode=false;marked.clear();hideOv();
+  if(g){G=g;build();refresh();if(G.started)startTimer();setSt(tr(G.started?'stCont':'stFirst'));save()}else newGame(false)
+}
+const loadGame=()=>{try{const g=JSON.parse(localStorage.getItem(GKEY)||'null');return g&&g.cells&&g.cells.length===g.cols*g.rows&&!g.over&&!g.trip?g:null}catch(e){return null}};
+function tripIntro(){
+  const m=th().mine;
+  if(!Z.intro){
+    Z.intro=1;saveZ();
+    openPanel('<div class="wv">'+vil(0,3,6)+'</div><div class="ttl">'+tr('j_first')+'</div><div class="sub">'+tr('j_firstB',{m})+'</div>'+
+      '<div class="list">'+[['🧩','f1'],['🥛','f2'],['💗','f3']].map(x=>'<div class="it"><div class="ic">'+x[0]+'</div><div class="tx"><b>'+tr('j_'+x[1])+'</b></div></div>').join('')+'</div>'+
+      (Z.cats&&Z.l===1?'<div class="note" style="font-size:15px">'+tr('j_firstH',{n:Z.cats,m})+'</div>':'')+
+      '<div class="btns"><button class="wbtn" data-a="close">'+tr('start')+'</button></div>');return
+  }
+  if(G.started)return;
+  const nw=[...TP.spec(G.trip).t].filter(t=>!Z.seen[t]);if(!nw.length)return;
+  nw.forEach(t=>Z.seen[t]=1);saveZ();
+  openPanel('<div class="big">'+nw.map(t=>TIC[t]).join(' ')+'</div>'+nw.map(t=>'<div class="ttl">'+tr('j_t_'+t)+'</div><div class="sub">'+tr('j_d_'+t)+'</div>').join('')+
+    '<div class="btns"><button class="wbtn" data-a="close">'+tr('start')+'</button></div>')
+}
+function spill(i){ // a little milk, and everyone sleeps again
+  const c=G.cells[i];G.milk--;G.slip++;c.f=1;G.flags++;paint(i);cellsEl[i].classList.add('glow');
+  toast(tr('j_tMilk',{m:th().mine}));refresh();save()
+}
+function fishUp(k){
+  G.fish++;Z.fish++;float(k,'🐟');
+  if(G.fish===4){G.milk++;toast(tr('j_tFish4'))}else setSt(tr('j_tFish',{a:G.fish}))
+}
+function float(k,x){const e=cellsEl[k];if(!e)return;e.classList.add('gift');const s=document.createElement('span');s.className='g';s.textContent=x;e.appendChild(s);setTimeout(()=>{s.remove();e.classList.remove('gift')},1150)}
+function moreMilk(){ // carry on from the same place after a loss
+  if(!G.over||G.won)return;
+  if(P.hearts<5){toast(tr('tNeed'));return}
+  P.hearts-=5;G.slip++;G.over=false;
+  G.cells.forEach(c=>{if(c.m&&c.o){c.o=0;if(!c.f){c.f=1;G.flags++}}});
+  hideOv();G.cells.forEach((_,k)=>paint(k));startTimer();refresh();tripSt();save()
+}
+const starRow=n=>'<div class="stars">'+[1,2,3].map(i=>i<=n?'⭐':'<i>⭐</i>').join('')+'</div>';
+function tripWin(){
+  G.over=true;G.won=true;stopTimer();
+  const l=G.trip,sp=TP.spec(l),now=l===Z.l,bad=G.slip+G.help+(G.usedShield?1:0),s=bad===0?3:bad<3?2:1,old=now?0:+Z.st[l-1],rows=[],m=th().mine,was=vStars(sp.ch);
+  const up=Math.max(0,s-old);let tot=0;const add=(n,h)=>{if(h){tot+=h;rows.push([n,h])}};
+  Z.w++;
+  if(now){Z.st+=s;Z.l++;Z.cats+=G.mines;Z.g=null;add(tr('j_rB',{n:l}),4);add(tr('j_rS'),s);if(sp.fin)add(tr('j_rV'),15)}
+  else{if(up)Z.st=Z.st.slice(0,l-1)+s+Z.st.slice(l);Z.r=null;add(tr('j_rB',{n:l}),1);add(tr('j_rS'),up)}
+  const st=vStars(sp.ch);if(st===18&&was<18)add(tr('j_rG'),25);
+  P.hearts+=tot;
+  G.cells.forEach((c,k)=>{if(c.m&&!c.f){c.f=1;G.flags++}paint(k)});
+  const built=Math.min(6,Z.st.length-sp.ch*6);
+  $('win-big').innerHTML='<div class="wv">'+vil(sp.ch,built,st,now?built:0)+'</div>'+starRow(s);
+  $('win-ttl').textContent=now&&sp.fin?vName(sp.ch):pick(tr('winT'));
+  $('win-sub').textContent=now?tr(sp.fin?'j_w6':'j_w1',{n:sp.fin?Z.cats:G.mines,m}):L10(th().win);
+  $('win-rw').innerHTML=rows.map(r=>'<div><span>'+r[0]+'</span><span>+'+r[1]+' 💗</span></div>').join('');
+  $('win-note').textContent='💌 '+pick(tr('notes'));
+  setTimeout(()=>{if(G.won){$('win').classList.add('show');confetti()}},450);
+  checkQ();refresh();save()
+}
+function again(){
+  if(!G.trip)return newGame(false);
+  newTrip(G.won?Z.l:G.trip);tripIntro()
+}
+
+// ── Journey: the village page ────────────────────────────────────────────────
+function tripHtml(){
+  const sp=TP.spec(Z.l),m=th().mine,ch=sp.ch,past=[];
+  for(let c=ch-1;c>=0&&past.length<6*(zMore+1);c--)past.push(c);
+  const row=c=>{let o='';for(let p=0;p<6;p++){const l=c*6+p+1,n=+Z.st[l-1]||0;o+=l<Z.l?'<button data-a="lv" data-id="'+l+'"><b>'+l+'</b><small>'+'⭐'.repeat(n)+'</small></button>':l===Z.l?'<button class="now" data-a="lv" data-id="'+l+'"><b>'+l+'</b></button>':'<span><b>'+l+'</b></span>'}return'<div class="tr6">'+o+'</div>'};
+  return '<div class="ttl">'+vName(ch)+'</div><div class="sub" style="margin-bottom:10px">'+tr('j_of',{a:sp.p+1})+' · '+tr('j_home',{n:Z.cats,m})+'</div>'+vil(ch,sp.p,vStars(ch))+row(ch)+
+    '<div class="btns"><button class="wbtn" data-a="lv" data-id="'+Z.l+'">'+tr('j_go',{n:Z.l})+'</button></div>'+
+    (past.length?'<div class="sect">'+tr('j_older')+'</div>'+past.map(c=>{const s=vStars(c);return'<div class="vc">'+vil(c,6,s)+'<div class="cap"><span>'+(s===18?'👑 ':'')+vName(c)+'</span><small>'+s+'/18 ⭐</small></div>'+row(c)+'</div>'}).join('')+
+      (past[past.length-1]>0?'<div class="btns"><button class="wbtn sec" data-a="vmore">'+tr('j_moreV')+'</button></div>':''):'')+
+    '<button class="lnk" data-a="carry">'+tr('j_carry')+'</button>'
+}
+
+// ── Carry progress to another screen: a code that only ever adds ─────────────
+const CP=['hearts','hints','shields'],CS=['wins','best','gifts','cells','dStreak'],CZ=['cats','w','gifts','cells','fish'];
+function enc(){const z={};for(const k of CZ.concat('l','st','q','seen','intro'))z[k]=Z[k];
+  const p={themes:P.themes,theme:P.theme,ach:P.ach,s:P.s,lang:P.lang};for(const k of CP)p[k]=P[k];
+  return'KT1.'+btoa(unescape(encodeURIComponent(JSON.stringify({p,z}))))}
+function dec(t){try{const m=/KT1\.([A-Za-z0-9+/=]+)/.exec(t.replace(/\s+/g,'')),o=m&&JSON.parse(decodeURIComponent(escape(atob(m[1]))));return o&&o.p&&o.p.s&&o.z?o:null}catch(e){return null}}
+function addAll(o){
+  const p=o.p,s=p.s,z=cleanZ(o.z);
+  for(const k of CP)P[k]=Math.max(P[k],num(p[k]));
+  for(const k of CS)P.s[k]=Math.max(P.s[k],num(s[k]));
+  for(const d in s.daily||{})if(/^\d{4}-\d\d-\d\d$/.test(d))P.s.daily[d]=1;
+  if(/^\d{4}-\d\d-\d\d$/.test(s.lastDaily||'')&&s.lastDaily>P.s.lastDaily){P.s.lastDaily=s.lastDaily}
+  for(const t of THEMES)if(Array.isArray(p.themes)&&p.themes.includes(t.id)&&!P.themes.includes(t.id))P.themes.push(t.id);
+  for(const a of ACH)if(p.ach&&p.ach[a.id]&&!P.ach[a.id])P.ach[a.id]=num(p.ach[a.id],1)||1;
+  const a=Z.st,b=z.st;let st='';for(let i=0;i<Math.max(a.length,b.length);i++)st+=Math.max(+a[i]||0,+b[i]||0);
+  Z.st=st;if(z.l>Z.l){Z.l=z.l;Z.g=null;if(G.trip)G=null}
+  for(const k of CZ)Z[k]=Math.max(Z[k],z[k]);Object.assign(Z.seen,z.seen);
+  for(const q of QS)Z.q[q.id]=Math.max(Z.q[q.id],qTier(q,q.v()));
+  if(!G)newTrip(Z.l);
+  applyLook();G.cells.forEach((_,i)=>paint(i));refresh();save()
+}
+function carryHtml(){
+  return '<div class="ttl">'+tr('j_carry')+'</div><div class="sub">'+tr('j_carryB')+'</div><textarea class="code" id="cd" readonly aria-label="'+tr('j_copy')+'">'+enc()+'</textarea><div class="btns" style="margin-top:8px"><button class="wbtn" data-a="ccopy">'+tr('j_copy')+'</button></div>'+
+    '<div class="sub" style="margin-top:18px">'+tr('j_paste')+'</div><textarea class="code" id="cp" aria-label="'+tr('j_paste')+'" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><div class="btns" style="margin-top:8px"><button class="wbtn sec" data-a="cadd">'+tr('j_add')+'</button></div>'
+}
+function tripTap(a,id){ // buttons of the panels above; true when it was one of them
+  if(a==='lv'){hideOv();enterTrip(+id)}
+  else if(a==='vmore'){zMore++;const b=$('panel-box'),y=b.scrollTop;openPanel(tripHtml(),'trip');b.scrollTop=y}
+  else if(a==='carry')openPanel(carryHtml(),'carry');
+  else if(a==='ccopy'){const f=$('cd');f.focus();f.select();f.setSelectionRange(0,1e6);let ok=false;try{ok=document.execCommand('copy')}catch(e){}toast(tr(ok?'j_copied':'j_copyNo'))}
+  else if(a==='cadd'){const o=dec($('cp').value);if(!o){toast(tr('j_bad'));return true}addAll(o);toast(tr('j_added'));zMore=0;openPanel(tripHtml(),'trip');confetti()}
+  else return false;
+  return true
+}
 
 // ── War mode ─────────────────────────────────────────────────────────────────
 // Hidden: three quick taps on the free area above the board, only in Ukrainian.
@@ -497,6 +922,7 @@ function warMark(i){ // a cheer once every few new marks, not on every one
   if(--cheerIn<=0){cheerIn=3+(Math.random()*4|0);cheer()}
 }
 function setWar(on){
+  if(on)leaveTrip();
   if(!on){hush();sfx('unmark')}
   P.war=on;lastSfx={};
   applyLook();applyLang();
@@ -563,6 +989,7 @@ function dims(n){
   return{cols,rows}
 }
 function newGame(daily){
+  if(Z){if(G&&G.trip)saveZ();Z.on=0}
   stopTimer();mode=false;marked.clear();
   const d=daily?1:P.diff,L=LV[d],{cols,rows}=dims(L.n);
   const total=cols*rows,mines=Math.max(4,Math.round(total*L.d));
@@ -577,7 +1004,7 @@ function nb(i){
   const c=i%G.cols,r=i/G.cols|0,out=[];
   for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){
     if(!dr&&!dc)continue;const rr=r+dr,cc=c+dc;
-    if(rr>=0&&rr<G.rows&&cc>=0&&cc<G.cols)out.push(rr*G.cols+cc)}
+    if(rr>=0&&rr<G.rows&&cc>=0&&cc<G.cols&&!G.cells[rr*G.cols+cc].x)out.push(rr*G.cols+cc)}
   return out
 }
 function plant(first){
@@ -603,7 +1030,7 @@ function build(){
   g.style.setProperty('--cols',G.cols);
   const frag=document.createDocumentFragment();
   for(let i=0;i<G.cells.length;i++){const e=document.createElement('div');e.className='c';e.dataset.i=i;e.dataset.k=hash((i%G.cols>>1)+':'+((i/G.cols|0)+(i%G.cols>>1)%2>>1))%4;frag.appendChild(e);cellsEl.push(e)}
-  g.appendChild(frag);fit();G.cells.forEach((_,i)=>paint(i))
+  $('grid').classList.toggle('night',!!G.trip&&TP.spec(G.trip).t.has('night'));g.appendChild(frag);fit();G.cells.forEach((_,i)=>paint(i))
 }
 function fit(){
   if(!G)return;const{W,H}=boardBox();
@@ -613,20 +1040,28 @@ function fit(){
 function paint(i,anim){
   const c=G.cells[i],e=cellsEl[i],t=th();
   let cls='c',html='';
+  if(c.x){e.className='c x';return}
   if(c.o){
     cls+=' o';
     if(c.m){cls+=' m boom';html='<span>'+t.hit+'</span>'}
+    else if(c.q){cls+=' q';html='<span>☁️</span>'}
     else if(c.n){cls+=' n'+c.n;html=c.n}
+    if(c.l)cls+=' l';
     if(anim)cls+=' open-anim'
   }else if(c.f){
     cls+=' f';html='<span>'+(G.won&&t.grown||t.flagH||t.flag)+'</span>';
     if(G.over&&!c.m)cls+=' wrong'
   }else if(G.over&&c.m){cls+=' o m z';html='<span>'+(t.mineH||t.mine)+'</span>'}
+  else if(c.s){cls+=' s';html='<span>✨</span>'}
   e.className=cls;e.innerHTML=html
 }
 function refresh(){
   const t=th();
   $('left').textContent=G.mines-G.flags;
+  const tp=G.trip;$('trip-btn').classList.toggle('on',!!tp);$('trip-label').textContent=tp?tr('j_board',{n:tp}):tr('j_trip');
+  $('milk-chip').hidden=!tp;if(tp)$('milk').textContent=G.milk;
+  $('win-again').textContent=tp?tr('j_next'):tr('again');$('loss-again').textContent=tp?tr('j_retry'):tr('newGame');
+  $('loss-look').textContent=tp?tr('j_more1'):tr('look');
   $('timer').textContent=fmt(G.sec);
   $('diff-label').textContent=G.daily?tr('daily'):L10(LV[P.diff].name);
   $('diff-arr').style.display=G.daily?'none':'';
@@ -647,10 +1082,11 @@ let mode=false; // false: open, true: flag
 function act(i,hold){ // hold: long press or right click, always marks
   if(!G||G.over)return;
   const c=G.cells[i],flagAct=hold||mode;
-  if(c.o){if(c.n)chord(i);return}
+  if(c.x)return;
+  if(c.o){if(c.n&&!c.q)chord(i);return}
   if(flagAct){toggleFlag(i);return}
   if(c.f)return;
-  if(!G.started){plant(i);maybeTip()}
+  if(!G.started){if(G.trip)tripPlant(i);else plant(i);maybeTip()}
   openCell(i)
 }
 function toggleFlag(i){
@@ -668,6 +1104,7 @@ function chord(i){
 function openCell(i){
   const c=G.cells[i];if(c.o||c.f)return;
   if(c.m){
+    if(G.trip&&G.milk>0){spill(i);return}
     if(P.shields>0){
       P.shields--;G.usedShield=true;c.f=1;G.flags++;paint(i);
       cellsEl[i].classList.add('glow');sfx('shield');
@@ -675,35 +1112,40 @@ function openCell(i){
     }
     c.o=1;lose(i);return
   }
-  const stack=[i],gifts=[],was=G.opened;
+  const stack=[i],gifts=[],fs=[],was=G.opened;
+  if(G.trip&&!was)G.cells.forEach((x,k)=>{if(x.l)stack.push(k)}); // lanterns are lit from the first tap
   while(stack.length){
     const k=stack.pop(),x=G.cells[k];
     if(x.o||x.f||x.m)continue;
-    x.o=1;G.opened++;P.s.cells++;paint(k,true);
+    x.o=1;G.opened++;if(G.trip)Z.cells++;else P.s.cells++;paint(k,true);
+    if(x.h){fs.push(k);x.h=0}
+    if(x.l)for(const j of nb(k)){const y=G.cells[j];if(!y.m)stack.push(j);else if(!y.f){y.f=1;G.flags++;paint(j)}}
     if(x.g){gifts.push(k);x.g=0}
     if(!x.n)for(const j of nb(k))if(!G.cells[j].o)stack.push(j)
   }
   gifts.forEach((k,n)=>setTimeout(()=>surprise(k),n*500));
+  fs.forEach(fishUp);
   checkAch();
-  if(G.opened===G.cells.length-G.mines)win();else sfx(G.opened-was>7?'wide':'open');
+  if(G.trip){if(G.opened===G.live-G.mines){tripWin();return}}
+  else if(G.opened===G.cells.length-G.mines)win();else sfx(G.opened-was>7?'wide':'open');
   refresh();save()
 }
 function maybeTip(){
   if(P.tip<3){P.tip++;setSt(tr('stTip',{f:th().flag}))}
-  else setSt('')
+  else if(G.trip)tripSt();else setSt('')
 }
 
 // ── Surprises ────────────────────────────────────────────────────────────────
 function surprise(k){
   const e=cellsEl[k];if(e){e.classList.add('gift');const s=document.createElement('span');s.className='g';s.textContent=isWar()?'📦':'🎁';e.appendChild(s);setTimeout(()=>{s.remove();e.classList.remove('gift')},1150)}
-  P.s.gifts++;if(!G.over)sfx('gift');
+  if(G.trip)Z.gifts++;else P.s.gifts++;if(!G.over)sfx('gift');
   const r=Math.random();let msg;
   if(r<.05){P.hearts+=25;msg=tr('tGold')}
   else if(r<.45){const n=4+(Math.random()*5|0);P.hearts+=n;msg=tr('tSurprise',{n})}
   else if(r<.65){P.hints++;msg=tr('tFreeHint')}
   else if(r<.77){P.shields++;msg=tr('tFreeShield')}
   else{P.hearts+=2;msg='💌 '+pick(tr('notes'))+'  +2 💗'}
-  toast(msg);checkAch();refresh();save()
+  toast(msg);checkAch();checkQ();refresh();save()
 }
 
 // ── Hint ─────────────────────────────────────────────────────────────────────
@@ -712,10 +1154,10 @@ function hint(){
   if(!G.started){setSt(tr('stHintFirst'));return}
   if(!P.hints&&P.hearts<HINT_COST){toast(tr('tHintCost',{n:HINT_COST}));return}
   const front=[],rest=[];
-  G.cells.forEach((c,i)=>{if(c.o||c.f||c.m)return;(nb(i).some(j=>G.cells[j].o)?front:rest).push(i)});
+  G.cells.forEach((c,i)=>{if(c.o||c.f||c.m||c.x)return;(nb(i).some(j=>G.cells[j].o)?front:rest).push(i)});
   const pool=front.length?front:rest;if(!pool.length)return;
   if(P.hints)P.hints--;else P.hearts-=HINT_COST;
-  G.usedHint=true;
+  G.usedHint=true;if(G.trip)G.help++;
   const i=pick(pool);openCell(i);
   if(cellsEl[i])cellsEl[i].classList.add('glow');
   refresh();save()
@@ -724,13 +1166,13 @@ function hint(){
 // ── End of game ──────────────────────────────────────────────────────────────
 function lose(i){
   G.over=true;stopTimer();hush();sfx('loss');
-  P.s.streak=0;
+  if(!G.trip)P.s.streak=0;
   G.cells.forEach((_,k)=>paint(k));
   const t=th();
   $('loss-ttl').textContent=L10(t.loss);
   $('loss-sub').textContent=pick(tr('lossSubs'));
   setTimeout(()=>{if(G.over&&!G.won)$('loss').classList.add('show')},900);
-  setSt('');save()
+  setSt(G.trip?tr('j_tStay',{n:G.trip}):'');save()
 }
 function win(){
   G.over=true;G.won=true;stopTimer();sfx('win');say([['Перемога! Поле чисте!',.9],['Слава Україні!',.9],['Героям слава!',.7]]);
@@ -761,7 +1203,7 @@ function win(){
     '<div><b>'+tr('rTotal')+'</b><b>+'+(tot+got.reduce((a,x)=>a+x.r,0))+' 💗</b></div>';
   $('win-note').textContent='💌 '+pick(STR[LANG()].notes);
   setTimeout(()=>{$('win').classList.add('show');confetti()},450);
-  refresh();save()
+  checkQ();refresh();save()
 }
 function checkAch(ev,quiet){
   const got=[];ev=ev||[];
@@ -799,11 +1241,13 @@ function achHtml(){
     if(!done&&a.p){const[v,n]=a.p(P.s,P);bar='<div class="bar"><i style="width:'+Math.min(100,v/n*100)+'%"></i></div>'}
     return '<div class="it'+(done?' got':'')+'"><div class="ic">'+(done?'✅':a.ic)+'</div><div class="tx"><b>'+L10(a.name)+'</b><small>'+L10(a.desc)+'</small>'+bar+'</div><span class="act'+(done?' off':'')+'">+'+a.r+' 💗</span></div>'
   }).join('')+'</div>'+
+  (isWar()?'':qHtml())+
   '<div class="sub" style="margin-top:14px">'+tr('achFoot',{w:P.s.wins,b:P.s.best,g:P.s.gifts})+'</div>'
 }
 function dailyStart(){
   if(P.s.daily[today()]){toast(tr('tDailyDone'));return}
-  if(G&&G.started&&!G.over&&!G.daily){
+  const cg=G&&G.trip?loadGame():G;
+  if(cg&&cg.started&&!cg.over&&!cg.daily){
     openPanel('<div class="big">📅</div><div class="ttl">'+tr('daily')+'</div><div class="sub">'+tr('dailyBody')+'</div><div class="btns"><button class="wbtn sec" data-a="close">'+tr('later')+'</button><button class="wbtn" data-a="daily">'+tr('start')+'</button></div>');
     return
   }
@@ -814,6 +1258,7 @@ $('panel').addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');
   if(!b){if(e.target.id==='panel')hideOv();return}
   const a=b.dataset.a,id=b.dataset.id;
+  if(tripTap(a,id))return;
   if(a==='close')hideOv();
   else if(a==='daily'){hideOv();newGame(true)}
   else if(a==='use'){P.theme=id;applyLook();G.cells.forEach((_,i)=>paint(i));refresh();save();openPanel(shopHtml(),'shop')}
@@ -850,35 +1295,37 @@ grid.addEventListener('pointercancel',e=>endPress(e,false));
 // a small slip still counts as a tap on the cell where it began; a real drag cancels it
 grid.addEventListener('pointermove',e=>{if(downIdx>=0&&downXY&&Math.hypot(e.clientX-downXY[0],e.clientY-downXY[1])>Math.max(24,cellsEl[downIdx].offsetWidth*.8))endPress(e,false)});
 
+$('trip-btn').onclick=()=>{if(G.trip){zMore=0;openPanel(tripHtml(),'trip')}else enterTrip()};
 $('diff-btn').onclick=()=>{
+  if(G.trip){leaveTrip();return}
   if(G.daily){newGame(false);return}
   P.diff=(P.diff+1)%LV.length;newGame(false)
 };
 $('m-open').onclick=()=>{mode=false;refresh()};
 $('m-mark').onclick=()=>{mode=true;refresh()};
-$('new-btn').onclick=()=>newGame(false);
+$('new-btn').onclick=()=>{if(G.trip)newTrip(G.trip);else newGame(false)};
 $('theme-btn').onclick=()=>{if(isWar()){P.mute=!P.mute;if(P.mute)hush();applyLook();save();sfx('mark');return}P.dark=!document.body.classList.contains('dark');applyLook();save()};
 $('hint-btn').onclick=hint;
 $('daily-btn').onclick=dailyStart;
 $('ach-btn').onclick=()=>openPanel(achHtml(),'ach');
 $('shop-btn').onclick=()=>openPanel(shopHtml(),'shop');
 $('hearts').onclick=()=>openPanel(shopHtml(),'shop');
-$('win-again').onclick=()=>newGame(false);
-$('loss-again').onclick=()=>newGame(false);
-$('loss-look').onclick=()=>{$('loss').classList.remove('show');setSt(tr('stLook'))};
+$('win-again').onclick=again;
+$('loss-again').onclick=again;
+$('loss-look').onclick=()=>{if(G.trip){moreMilk();return}$('loss').classList.remove('show');setSt(tr('stLook'))};
 $('lang-btn').onclick=()=>{
   const o=['uk','he','en'],war=isWar();if(war)hush();P.war=false;P.lang=o[(o.indexOf(LANG())+1)%o.length];
   if(war){applyLook();G.cells.forEach((_,i)=>paint(i))}
   applyLang();refresh();
-  if($('panel').classList.contains('show')){if(panelKind==='shop')openPanel(shopHtml(),'shop');else if(panelKind==='ach')openPanel(achHtml(),'ach');else hideOv()}
+  if($('panel').classList.contains('show')){if(panelKind==='shop')openPanel(shopHtml(),'shop');else if(panelKind==='ach')openPanel(achHtml(),'ach');else if(panelKind==='trip')openPanel(tripHtml(),'trip');else hideOv()}
   if($('loss').classList.contains('show'))$('loss-ttl').textContent=L10(th().loss);
-  setSt('');save()
+  if(G.trip&&!G.over)tripSt();else setSt('');save()
 };
-$('win').addEventListener('click',e=>{if(e.target.id==='win')hideOv()});
+$('win').addEventListener('click',e=>{if(e.target.id==='win'){hideOv();if(G.trip&&G.won)again()}});
 
 let rz=null;
 addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{
-  if(G&&!G.started&&!G.over){newGame(G.daily)}else fit()},150)});
+  if(G&&!G.started&&!G.over){if(G.trip)newTrip(G.trip);else newGame(G.daily)}else fit()},150)});
 if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyLook);
 new MutationObserver(applyLook).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
@@ -902,14 +1349,16 @@ function confetti(){
 function start(d){
   let g=loadLocal();
   if(d&&d.P)merge(d.P);
-  if(d&&d.G&&d.G.cells)g=d.G;
+  if(d&&d.G&&d.G.cells&&!d.G.trip)g=d.G;
+  loadZ(d&&d.Z);
   applyLook();applyLang();
   if(g&&g.cells&&g.cells.length===g.cols*g.rows&&!g.over){
     G=g;build();refresh();
     if(G.started)startTimer();
     setSt(tr(G.started?'stCont':'stFirst'))
-  }else newGame(false);
-  window.claude?.hot?.snapshot?.(()=>({P,G}))
+  }else{const on=Z.on;newGame(false);Z.on=on}
+  if(Z.on&&!isWar())enterTrip();
+  window.claude?.hot?.snapshot?.(()=>({P,G:G.trip?loadGame():G,Z}))
 }
 requestAnimationFrame(()=>{
   const h=window.claude?.hot;
